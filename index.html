@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FluxConvert - HEIC to PNG/JPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero" data-anim>
+      <div class="badge">Local-only / No uploads</div>
+      <h1>Turn HEIC into clean, share-ready images.</h1>
+      <p>Drop a HEIC file, choose a format, and download instantly. Everything stays in your browser.</p>
+    </header>
+
+    <section class="panel" data-anim>
+      <div class="drop" id="dropZone">
+        <input id="fileInput" type="file" accept=".heic,.heif,image/heic,image/heif" multiple />
+        <div class="drop-visual">
+          <div class="ring"></div>
+          <div>
+            <h2>Drag & drop HEIC files</h2>
+            <p>or click to browse from your device</p>
+          </div>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="controls">
+        <label>
+          Output format
+          <select id="formatSelect">
+            <option value="image/png">PNG (lossless)</option>
+            <option value="image/jpeg">JPG (small size)</option>
+            <option value="image/webp">WEBP (modern)</option>
+          </select>
+        </label>
+
+        <label id="qualityWrap">
+          Quality
+          <input id="qualityRange" type="range" min="0.4" max="1" step="0.05" value="0.9" />
+          <span id="qualityValue">90%</span>
+        </label>
+
+        <button id="convertBtn" class="primary" disabled>Convert</button>
+      </div>
+    </section>
+
+    <section class="results" data-anim>
+      <div class="results-head">
+        <h3>Converted files</h3>
+        <button id="clearBtn" class="ghost" disabled>Clear</button>
+      </div>
+      <div id="resultList" class="result-list">
+        <div class="empty">Drop files to see conversions appear here.</div>
+      </div>
+    </section>
+
+    <section class="info" data-anim>
+      <div>
+        <h4>Why this works</h4>
+        <p>The conversion happens entirely on your device using a lightweight decoder. Nothing gets uploaded or stored.</p>
+      </div>
+      <div>
+        <h4>Tips</h4>
+        <p>Use PNG for crisp screenshots, JPG for photos, and WEBP for compact assets that still look sharp.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-anim>
+    <span>FluxConvert</span>
+    <span>Built for fast, private image conversions.</span>
+  </footer>
+
+  <script src="https://unpkg.com/heic2any/dist/heic2any.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
